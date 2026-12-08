@@ -23,7 +23,7 @@ export const analyzeImage = async (image: File, prompt: string): Promise<string>
   const ai = getGeminiAI();
   const imagePart = await fileToGenerativePart(image);
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.5-flash-lite',
     contents: { parts: [imagePart, { text: prompt }] },
   });
   return response.text;
@@ -112,7 +112,7 @@ export const generateVideo = async (prompt: string, image: File | null, aspectRa
 export const groundedSearch = async (prompt: string): Promise<GenerateContentResponse> => {
   const ai = getGeminiAI();
   return await ai.models.generateContent({
-     model: "gemini-2.5-flash",
+     model: "gemini-3.5-flash-lite",
      contents: prompt,
      config: {
        tools: [{googleSearch: {}}],

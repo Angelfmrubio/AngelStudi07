@@ -23,7 +23,7 @@ export const Chatbot: React.FC = () => {
         throw new Error("La variable de entorno API_KEY no está configurada");
       }
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-      const newChat = ai.chats.create({ model: 'gemini-2.5-flash' });
+      const newChat = ai.chats.create({ model: 'gemini-3.5-flash-lite' });
       setChat(newChat);
       setMessages([{sender: 'bot', text: "¡Hola! ¿Cómo puedo ayudarte hoy?"}])
     } catch (err) {

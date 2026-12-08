@@ -22,7 +22,7 @@ export const ComplexQuery: React.FC = () => {
       }
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
       const result = await ai.models.generateContent({
-        model: 'gemini-2.5-pro', // Using pro for complex tasks
+        model: 'gemini-3.8-flash', // Using pro for complex tasks
         contents: prompt,
       });
       setResponse(result.text);

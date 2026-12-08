@@ -83,7 +83,7 @@ export const NarrativeArchitect: React.FC = () => {
       const fullPrompt = `${getAnalysisPrompt()}\n\nAquí está el texto:\n\n${manuscript}`;
       
       const result = await ai.models.generateContent({
-        model: 'gemini-2.5-pro',
+        model: 'gemini-3.8-flash',
         contents: fullPrompt,
         config: {
             systemInstruction: systemInstruction,
